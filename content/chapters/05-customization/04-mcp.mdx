@@ -1,0 +1,55 @@
+---
+title: "MCP サーバーを連携する"
+order: 4
+---
+
+# MCP サーバーを連携する
+
+Claude Code は外部のツールやサービスと連携できます。その仕組みが「MCP（Model Context Protocol）」です。MCP を使うことで、Claude Code の能力を大きく広げることができます。
+
+## MCP とは
+
+MCP（Model Context Protocol）は、外部ツール・サービスを Claude Code に接続するための仕組みです。Anthropic が策定したオープンな仕様で、データベース・Slack・GitHub・Notion などさまざまなサービスと Claude Code を連携させることができます。
+
+MCP サーバーを追加すると、そのサービスに対する操作が Claude Code から直接行えるようになります。
+
+## できること
+
+MCP を通じて連携したサービスは、Claude Code から自然言語で操作できます。
+
+| サービス例 | できる操作の例 |
+|-----------|--------------|
+| データベース | 「users テーブルから先週登録したユーザーを取得して」 |
+| GitHub | 「未対応のイシューを一覧表示して」 |
+| Slack | 「#general チャンネルに今日のリリース内容を投稿して」 |
+| Notion | 「今週のタスクページを開いてリストを更新して」 |
+
+## MCP サーバーの追加方法
+
+MCP サーバーを追加するには、`/config` コマンドを使うか、`.claude/settings.json` の `mcpServers` セクションに直接記述します。
+
+```json
+{
+  "mcpServers": {
+    "my-database": {
+      "command": "npx",
+      "args": ["-y", "@my-org/mcp-server-database"],
+      "env": {
+        "DATABASE_URL": "postgresql://localhost:5432/mydb"
+      }
+    }
+  }
+}
+```
+
+設定を追加すると、次回から Claude Code がその MCP サーバーに接続し、対応するツールが使えるようになります。
+
+## 利用可能な MCP サーバー
+
+MCP サーバーは次の場所で入手できます。
+
+- **Claude.ai 公式 MCP マーケットプレイス** — Anthropic が審査した信頼性の高いサーバーが揃っています
+- **npm** — `@modelcontextprotocol/` スコープや各ベンダーが公開しているパッケージを利用できます
+- **自作** — MCP の仕様に従って独自のサーバーを作成することもできます
+
+**ポイント**: MCP により Claude Code の能力を大幅に拡張できます。プロジェクトで使っているサービスに対応した MCP サーバーを導入することで、作業をよりスムーズに進められます。詳細は [公式ドキュメント](https://docs.anthropic.com/ja/docs/claude-code/mcp) を参照してください。

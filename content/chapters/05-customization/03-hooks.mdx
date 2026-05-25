@@ -1,0 +1,51 @@
+---
+title: "Hooks で自動化する"
+order: 3
+---
+
+# Hooks で自動化する
+
+Claude Code の「Hooks」を使うと、特定のアクションの前後に自動でシェルコマンドを実行できます。手動で毎回行っていた作業を自動化して、作業効率を上げましょう。
+
+## Hooks とは
+
+Hooks とは、Claude Code のアクション前後に自動実行されるシェルコマンドのことです。たとえば「ファイルを編集したら自動でフォーマッターを実行する」「Claude Code が終了するときにログを記録する」といった処理を自動化できます。
+
+設定ファイルに Hooks を記述しておくことで、Claude Code を使うたびに自動的に対応するコマンドが実行されます。
+
+## 主な Hooks の種類
+
+| Hook 名 | タイミング |
+|--------|-----------|
+| `PreToolUse` | ツール実行前 |
+| `PostToolUse` | ツール実行後 |
+| `Stop` | Claude Code が終了するとき |
+| `Notification` | 通知時 |
+
+`PreToolUse` と `PostToolUse` は特定のツール（`Bash`・`Edit`・`Write` など）を対象に絞って設定することもできます。
+
+## 設定例
+
+Hooks は `.claude/settings.json` の `hooks` セクションに記述します。以下はファイル編集後に自動でフォーマットを実行する例です。
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "npx prettier --write $CLAUDE_FILE_PATHS"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+この設定により、Claude Code が `Edit` または `Write` ツールでファイルを変更するたびに、Prettier によるフォーマットが自動で実行されます。
+
+**ポイント**: Hooks を使うと Claude Code の動作をプロジェクトのワークフローに合わせて自動化できます。フォーマット・リント・テスト実行など、繰り返し行う処理を Hooks に登録して、作業の品質を一定に保ちましょう。
