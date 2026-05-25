@@ -50,7 +50,7 @@ Claude Code の全機能を日本語でゼロから学べる静的チュート�
 |----------|------|
 | フレームワーク | Next.js 14+ (App Router) |
 | スタイリング | Tailwind CSS |
-| コンテンツ | MDX (next-mdx-remote または @next/mdx) |
+| コンテンツ | MDX (next-mdx-remote) |
 | ホスティング | GitHub Pages |
 | CI/CD | GitHub Actions |
 
@@ -159,6 +159,22 @@ order: 1
 2. GitHub Actions が `next build` を実行（`output: 'export'` で `out/` ディレクトリ生成）
 3. `out/` を `gh-pages` ブランチへ自動デプロイ
 4. GitHub Pages がサイトを公開
+
+---
+
+## クロスプラットフォーム対応方針
+
+コンテンツはWindows（主軸）とmacOSの両方をカバーする。
+
+**コンテンツ内の対応:**
+- コマンドやパスにOS差異がある場合は、タブ切り替えUIで両方を表示する
+  - 例: `<OSTab windows="..." mac="..." />`  のような MDX カスタムコンポーネントを用意
+- インストール手順・環境変数設定・シェル操作など差異が生じる箇所に適用
+- 差異がない箇所（Claude Code のプロンプト操作など）は共通の1つの説明のみ記載
+
+**開発環境:**
+- 開発者（コンテンツ執筆者）はWindowsでもmacOSでも作業できる
+- Next.js + npm はクロスプラットフォームで動作するため特別な対応不要
 
 ---
 
