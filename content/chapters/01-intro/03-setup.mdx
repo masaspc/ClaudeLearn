@@ -1,0 +1,37 @@
+---
+title: "初回セットアップ"
+order: 3
+---
+
+# 初回セットアップ
+
+インストール後、API キーを設定します。
+
+## Anthropic API キーの取得
+
+1. Anthropic Console（https://console.anthropic.com）にアクセス
+2. アカウントを作成またはログイン
+3. **API Keys** ページで新しいキーを作成
+4. キーをコピーして安全な場所に保存
+
+## Claude Code の起動
+
+プロジェクトのディレクトリで `claude` を実行します。
+
+<OSTab
+  windows={`cd C:\\Users\\あなたのユーザー名\\projects\\my-project\nclaude`}
+  mac={`cd ~/projects/my-project\nclaude`}
+/>
+
+初回起動時に API キーの入力を求められます。先ほどコピーしたキーを貼り付けてください。
+
+## セットアップ確認
+
+API キーが正しく設定されると、対話型プロンプトが表示されます：
+
+```
+✓ Connected to Claude
+>
+```
+
+この画面が表示されれば準備完了です。`Ctrl+C` で終了できます。

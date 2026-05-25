@@ -1,0 +1,48 @@
+---
+title: "インストール方法"
+order: 2
+---
+
+# インストール方法
+
+Claude Code は npm を使ってインストールします。
+
+## 前提条件
+
+- Node.js 18 以上
+- npm（Node.js に同梱）
+
+Node.js のバージョンを確認：
+
+<OSTab
+  windows={`node --version\n# v20.0.0 以上であればOK`}
+  mac={`node --version\n# v20.0.0 以上であればOK`}
+/>
+
+## インストール
+
+<OSTab
+  windows={`npm install -g @anthropic-ai/claude-code`}
+  mac={`npm install -g @anthropic-ai/claude-code`}
+/>
+
+インストール確認：
+
+<OSTab
+  windows={`claude --version`}
+  mac={`claude --version`}
+/>
+
+## よくあるエラー
+
+**権限エラー（Windows）**
+
+PowerShell を管理者として実行してから再度インストールしてください。
+
+**権限エラー（macOS）**
+
+```bash
+sudo npm install -g @anthropic-ai/claude-code
+```
+
+または `nvm` を使って Node.js を管理することをお勧めします。
