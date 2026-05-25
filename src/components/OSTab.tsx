@@ -35,7 +35,7 @@ export function OSTab({ windows, mac }: OSTabProps) {
         </button>
       </div>
       <pre className="bg-gray-900 text-gray-100 p-4 overflow-x-auto text-sm m-0">
-        <code>{os === 'windows' ? windows : mac}</code>
+        <code>{(os === 'windows' ? windows : mac).replace(/\\n/g, '\n')}</code>
       </pre>
     </div>
   )
